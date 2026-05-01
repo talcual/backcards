@@ -11,13 +11,13 @@ export const userService = {
     createUser: async (userData: any) => {
         return await createUser(userData);
     },
-    getUserById: async (id: string) => {
+    getUserById: async (id: number) => {
         return await getUserById(id);
     },
-    updateUser: async (id: string, userData: any) => {
+    updateUser: async (id: number, userData: any) => {
         return await updateUser(id, userData);
     },
-    deleteUser: async (id: string) => {
+    deleteUser: async (id: number) => {
         return await deleteUser(id);
     }
 }

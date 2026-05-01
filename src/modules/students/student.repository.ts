@@ -1,20 +1,37 @@
-import { studentSeed } from "../../utils/students.db"
+
+import { prisma } from "../../utils/prisma";
+import { Student } from "./types/student.type";
 
 
 export const studentReporitory = {
     getAllStudents: async () => {
-        return await studentSeed;
+        return await prisma.students.findMany();
     },
-    createStudent: async (studentData: any) => {
-        // Aquí iría la lógica para crear un nuevo estudiante en la base de datos
+    createStudent: async (studentData: Student) => {
+        return await prisma.students.create({
+            data: studentData
+        });
     },
-    getStudentById: async (id: string) => {
-        // Aquí iría la lógica para obtener un estudiante por su ID de la base de datos
+    getStudentById: async (id: number) => {
+        return await prisma.students.findUnique({
+            where: {
+                id: parseInt(id.toString())
+            }
+        });
     },
-    updateStudent: async (id: string, studentData: any) => {
-        // Aquí iría la lógica para actualizar un estudiante en la base de datos
+    updateStudent: async (id: number, studentData: Student) => {
+        return await prisma.students.update({
+            where: {
+                id: parseInt(id.toString())
+            },
+            data: studentData
+        }); 
     },
-    deleteStudent: async (id: string) => {
-        // Aquí iría la lógica para eliminar un estudiante de la base de datos
+    deleteStudent: async (id: number) => {
+        return await prisma.students.delete({
+            where: {
+                id: parseInt(id.toString())
+            }
+        });
     }
 }

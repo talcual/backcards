@@ -1,4 +1,6 @@
+
 import { studentService } from "./student.service";
+import { Student } from "./types/student.type";
 
 const { getAllStudents, createStudent, getStudentById, updateStudent, deleteStudent } = studentService;
 
@@ -9,9 +11,15 @@ export const studentController = {
     },
     createStudent: async (req: any, res: any) => {
 
-        let studentData = req.body;
+        let studentData = req.body; 
 
-        await createStudent(studentData);
+        let student: Student = {
+            name: studentData.name,
+            email: studentData.email,
+            ciudad: studentData.ciudad
+        };
+        
+        await createStudent(student);
 
         res.json({ message: "Estudiante creado" });
     },
@@ -26,7 +34,12 @@ export const studentController = {
 
         let id = req.params.id;
         let studentData = req.body;
-        await updateStudent(id, studentData);
+
+        let student: Student = {
+            ...studentData
+        };
+        
+        await updateStudent(id, student);
 
         res.json({ message: "Estudiante actualizado" });
     },
